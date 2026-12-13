@@ -1,0 +1,13 @@
+package poke.org;
+
+public class Move {
+    public String name;
+    public int power;
+    public String type;
+
+    public Move(String name, int power, String type) {
+        this.name = name;
+        this.power = power;
+        this.type = type;
+    }
+}
