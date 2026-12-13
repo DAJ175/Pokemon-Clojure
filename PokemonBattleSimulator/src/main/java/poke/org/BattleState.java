@@ -13,4 +13,12 @@ public class BattleState {
     public void addEnemyPokemon(Pokemon p) {
         enemyPokemons.add(p);
     }
+
+    public ArrayList<Pokemon> getPlayerPokemons() {
+        return playerPokemons;
+    }
+
+    public ArrayList<Pokemon> getEnemyPokemons() {
+        return enemyPokemons;
+    }
 }

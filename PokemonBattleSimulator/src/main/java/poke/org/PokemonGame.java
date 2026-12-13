@@ -1,5 +1,8 @@
 package poke.org;
 
+import clojure.java.api.Clojure;
+import clojure.lang.IFn;
+
 public class PokemonGame {
     private BattleState battleState;
 
@@ -13,11 +16,22 @@ public class PokemonGame {
                 System.out.println("Starting Pokemon Game");
                 break;
             case "attack":
+                proceedBattle(new Move("Tackle", 20, "normal"));
                 System.out.println("Attacking Pokemon Game");
             break;
             default:
                 throw new UnknownCommandException("Unknown command");
         }
+    }
+
+    private void proceedBattle(Move move) {
+        // load namespace
+        IFn require = Clojure.var("clojure.core", "require");
+        require.invoke(Clojure.read("poke.org.core"));
+
+        // find function
+        IFn chooseEnemyMove = Clojure.var("poke.org.core", "chooseEnemyMove");
+        chooseEnemyMove.invoke(battleState);
     }
 
     private void startGame() {
