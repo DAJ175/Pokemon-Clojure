@@ -56,17 +56,16 @@ public class PokemonGame {
                 35,
                 20
         );
-        Move ember = new Move("Ember", 20, "fire");
-        charmander.addMove(ember);
-        charmander.addMove(ember);
-        charmander.addMove(ember);
-        charmander.addMove(ember);
+
+        charmander.addMove(new Move("Ember", 40, "fire"));
+        charmander.addMove(new Move("Tackle", 40, "normal"));
+        charmander.addMove(new Move("Pound", 30, "normal"));
+        charmander.addMove(new Move("Metal Claw", 50, "Steel"));
         battleState.addPlayerPokemon(charmander);
-        Move bubble = new Move("Bubble", 20, "water");
-        squirtle.addMove(bubble);
-        squirtle.addMove(bubble);
-        squirtle.addMove(bubble);
-        squirtle.addMove(bubble);
+        squirtle.addMove(new Move("Bubble", 40, "water"));
+        squirtle.addMove(new Move("Tackle", 40, "normal"));
+        squirtle.addMove(new Move("Rapid spin", 50, "normal"));
+        squirtle.addMove(new Move("Bite", 60, "dark"));
         battleState.addEnemyPokemon(squirtle);
     }
 }
